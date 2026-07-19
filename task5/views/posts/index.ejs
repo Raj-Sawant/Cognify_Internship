@@ -1,0 +1,39 @@
+<%- layout("/layouts/boilerplate.ejs") %>
+
+<div class="posts-grid">
+  <div class="posts-header">
+    <div>
+      <h1>All Posts</h1>
+      <p><%= posts.length %> post<%= posts.length !== 1 ? 's' : '' %> found</p>
+    </div>
+    <a href="/posts/new" class="cta-btn cta-primary" style="text-decoration:none;">
+      <i class="fa-solid fa-plus"></i> New Post
+    </a>
+  </div>
+
+  <% if (posts.length === 0) { %>
+    <div style="text-align:center;padding:3rem 1rem;color:#64748b;">
+      <div style="font-size:3rem;margin-bottom:1rem;">📭</div>
+      <h3 style="font-size:1.2rem;font-weight:600;color:#1e293b;margin-bottom:.5rem;">No posts yet</h3>
+      <p style="font-size:.9rem;">Be the first to create a post.</p>
+      <a href="/posts/new" class="cta-btn cta-primary" style="display:inline-flex;margin-top:1.25rem;text-decoration:none;">
+        Create a Post
+      </a>
+    </div>
+  <% } else { %>
+    <div class="posts-grid-list">
+      <% for (let post of posts) { %>
+        <div class="post-card">
+          <h3 class="post-card-title"><%= post.title %></h3>
+          <p class="post-card-body"><%= post.content.length > 100 ? post.content.slice(0, 97) + '…' : post.content %></p>
+          <div class="post-card-footer">
+            <span style="font-size:.78rem;color:#94a3b8;">by <%= post.owner %></span>
+            <a href="/posts/<%= post._id %>" class="btn-checkout">
+              Read more <i class="fa-solid fa-arrow-right" style="font-size:.7rem"></i>
+            </a>
+          </div>
+        </div>
+      <% } %>
+    </div>
+  <% } %>
+</div>

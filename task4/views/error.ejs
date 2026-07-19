@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Error — Cognifyz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+    .error-card {
+      background: #fff;
+      border: 1px solid #fecaca;
+      border-radius: 14px;
+      padding: 2.5rem 2.25rem;
+      max-width: 560px;
+      width: 100%;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,.08);
+    }
+    .error-icon { font-size: 2.5rem; text-align: center; margin-bottom: 1rem; }
+    h1 { font-size: 1.4rem; font-weight: 700; color: #dc2626; text-align: center; margin-bottom: .35rem; }
+    .status { text-align: center; font-size: .9rem; font-weight: 500; color: #64748b; margin-bottom: 1.25rem; }
+    .divider { height: 1px; background: #fee2e2; margin-bottom: 1.25rem; }
+    pre {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 1rem;
+      font-size: .78rem;
+      color: #7f1d1d;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 280px;
+    }
+    .back-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .4rem;
+      margin-top: 1.5rem;
+      font-size: .875rem;
+      font-weight: 500;
+      color: #6366f1;
+      text-decoration: none;
+    }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="error-card">
+    <div class="error-icon">⚠️</div>
+    <h1><%= message %></h1>
+    <p class="status">Status: <%= error.status %></p>
+    <div class="divider"></div>
+    <pre><%= error.stack %></pre>
+    <a href="/" class="back-link">← Back to home</a>
+  </div>
+</body>
+</html>

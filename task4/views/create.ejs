@@ -1,0 +1,251 @@
+<% layout('boilerplate') -%>
+<style>
+  :root {
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --error: #ef4444;
+    --error-bg: #fef2f2;
+    --radius: 14px;
+    --shadow-lg: 0 10px 25px -5px rgba(0,0,0,.1), 0 4px 10px -6px rgba(0,0,0,.08);
+  }
+
+  .form-wrapper { width: 100%; max-width: 620px; }
+
+  .form-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    padding: 2.5rem 2.25rem;
+    border: 1px solid var(--border);
+  }
+
+  .form-top { text-align: center; margin-bottom: 1.5rem; }
+
+  .form-icon {
+    width: 60px; height: 60px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    margin: 0 auto 1rem;
+  }
+
+  .form-top h1 { font-size: 1.45rem; font-weight: 700; }
+  .form-top p  { color: var(--text-muted); font-size: .875rem; margin-top: .3rem; }
+
+  .anim-line {
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, #6366f1, transparent);
+    background-size: 200% 100%;
+    animation: slide 2.5s ease-in-out infinite;
+    margin-bottom: 1.5rem;
+  }
+
+  @keyframes slide {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  .form-group { margin-bottom: 1.1rem; }
+
+  label {
+    display: block;
+    font-size: .85rem;
+    font-weight: 500;
+    margin-bottom: .4rem;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  textarea {
+    width: 100%;
+    padding: .65rem .9rem;
+    font-size: .95rem;
+    font-family: inherit;
+    color: var(--text);
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+  }
+
+  input:focus, textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(99,102,241,.15);
+    background: #fff;
+  }
+
+  input.ring, textarea.ring {
+    border-color: var(--error);
+    box-shadow: 0 0 0 3px rgba(239,68,68,.12);
+    background: var(--error-bg);
+  }
+
+  textarea { resize: vertical; min-height: 110px; }
+
+  .error-msg {
+    font-size: .8rem;
+    color: var(--error);
+    margin-top: .35rem;
+    min-height: 1.1em;
+  }
+
+  .urgency-hint {
+    font-size: .78rem;
+    color: var(--text-muted);
+    margin-top: .3rem;
+  }
+
+  .checkbox-group { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+  .checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: .45rem .8rem;
+    cursor: pointer;
+    font-size: .875rem;
+    transition: border-color .2s, background .2s;
+  }
+
+  .checkbox-item:has(input:checked) {
+    border-color: var(--primary);
+    background: #eef2ff;
+  }
+
+  .checkbox-item input { width: 15px; height: 15px; accent-color: var(--primary); cursor: pointer; }
+
+  .btn-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: .72rem 1.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: inherit;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 1.35rem;
+    transition: background-color .2s, box-shadow .2s, transform .1s;
+  }
+
+  .btn-submit:hover {
+    background: var(--primary-hover);
+    box-shadow: 0 4px 14px rgba(99,102,241,.35);
+  }
+
+  .btn-submit:active { transform: scale(.98); }
+</style>
+
+<div class="form-wrapper" id="create-new">
+  <div class="form-card">
+    <div class="form-top">
+      <div class="form-icon">✏️</div>
+      <h1>Make your Post</h1>
+      <p>Share something with urgency and context.</p>
+    </div>
+    <div class="anim-line"></div>
+
+    <form id="formm" onsubmit="return validate()">
+      <div class="form-group">
+        <label for="title">Post Title</label>
+        <input type="text" name="title" id="title" placeholder="Enter a catchy title...">
+        <p class="error-msg"></p>
+      </div>
+
+      <div class="form-group">
+        <label for="level">Urgency Level</label>
+        <input type="number" name="level" id="level" min="1" max="10" placeholder="1 – 10">
+        <p class="urgency-hint">1 = low urgency · 10 = critical</p>
+        <p class="error-msg"></p>
+      </div>
+
+      <div class="form-group">
+        <label for="content">Post Content</label>
+        <textarea name="content" id="content" placeholder="Write your post content here..."></textarea>
+        <p class="error-msg"></p>
+      </div>
+
+      <div class="form-group">
+        <label>Affected Courses</label>
+        <div class="checkbox-group">
+          <label class="checkbox-item">
+            <input type="checkbox" name="books" value="physics"> Physics
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="books" value="chemistry"> Chemistry
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="books" value="math"> Mathematics
+          </label>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit">Submit Post →</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const content = document.getElementById("content");
+  const ulevel  = document.getElementById("level");
+  const title   = document.getElementById("title");
+
+  function setError(input, msg) {
+    input.classList.add("ring");
+    // find nearest .error-msg sibling
+    let next = input.nextElementSibling;
+    while (next && !next.classList.contains("error-msg")) next = next.nextElementSibling;
+    if (next) next.textContent = msg;
+  }
+
+  function clearError(input) {
+    input.classList.remove("ring");
+    let next = input.nextElementSibling;
+    while (next && !next.classList.contains("error-msg")) next = next.nextElementSibling;
+    if (next) next.textContent = "";
+  }
+
+  function validate() {
+    const t = validateTitle();
+    const c = validateContent();
+    const u = validateUrgency();
+    return t && c && u;
+  }
+
+  function validateTitle() {
+    const v = title.value.trim();
+    if (!v)              { setError(title, "Title is required"); return false; }
+    if (v.length < 10)   { setError(title, "Minimum 10 characters required"); return false; }
+    if (v.split(" ").filter(Boolean).length < 2) { setError(title, "Minimum 2 words required"); return false; }
+    clearError(title); return true;
+  }
+
+  function validateContent() {
+    const v = content.value.trim();
+    if (!v)             { setError(content, "Content is required"); return false; }
+    if (v.length < 50)  { setError(content, "Minimum 50 characters required"); return false; }
+    clearError(content); return true;
+  }
+
+  function validateUrgency() {
+    const v = Number(ulevel.value);
+    if (v < 1)   { setError(ulevel, "Level must be at least 1"); return false; }
+    if (v > 10)  { setError(ulevel, "Level must not exceed 10"); return false; }
+    clearError(ulevel); return true;
+  }
+</script>

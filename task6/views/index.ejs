@@ -1,0 +1,36 @@
+<%- layout("/layouts/boilerplate.ejs") %>
+
+<div class="landing-page">
+  <div class="hero-banner">
+    <div class="hero-badge">Task 6 · Cognifyz Internship</div>
+    <h1>Database &amp; User Authentication</h1>
+    <p>Integrate MongoDB, implement Passport.js auth, and secure API endpoints with authorization checks.</p>
+  </div>
+
+  <div class="steps-card">
+    <p class="steps-label">Steps Completed</p>
+    <ul class="steps-list">
+      <li>
+        <span class="step-num">1</span>
+        <span>Integrate MongoDB via Mongoose for storing and retrieving listing &amp; review data.</span>
+      </li>
+      <li>
+        <span class="step-num">2</span>
+        <span>Implement user authentication with Passport.js (sign-up, login, sessions, logout).</span>
+      </li>
+      <li>
+        <span class="step-num">3</span>
+        <span>Secure API endpoints with authorization — only owners can edit or delete their listings.</span>
+      </li>
+    </ul>
+
+    <div class="cta-row">
+      <a href="/listings" class="cta-btn cta-primary">
+        <i class="fa-solid fa-compass"></i> Explore Listings
+      </a>
+      <a href="/listings/new" class="cta-btn cta-secondary">
+        <i class="fa-solid fa-plus"></i> Create Listing
+      </a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 2 — Cognifyz Internship</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --error: #ef4444;
+      --error-bg: #fef2f2;
+      --success: #22c55e;
+      --radius: 14px;
+      --shadow-lg: 0 10px 25px -5px rgba(0,0,0,.1), 0 4px 10px -6px rgba(0,0,0,.08);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      padding: 2.5rem 2.25rem;
+      width: 100%;
+      max-width: 560px;
+      border: 1px solid var(--border);
+    }
+
+    .card-top {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .card-top .icon {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      margin: 0 auto .9rem;
+    }
+
+    .card-top h1 { font-size: 1.5rem; font-weight: 700; }
+    .card-top p  { margin-top: .35rem; color: var(--text-muted); font-size: .9rem; }
+
+    .divider-line {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border), transparent);
+      margin: 0 0 1.5rem;
+    }
+
+    .form-group { margin-bottom: 1.05rem; }
+
+    label {
+      display: block;
+      font-size: .85rem;
+      font-weight: 500;
+      margin-bottom: .4rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    input[type="password"],
+    textarea {
+      width: 100%;
+      padding: .62rem .9rem;
+      font-size: .95rem;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(99,102,241,.15);
+      background: #fff;
+    }
+
+    input.ring, textarea.ring {
+      border-color: var(--error);
+      box-shadow: 0 0 0 3px rgba(239,68,68,.12);
+      background: var(--error-bg);
+    }
+
+    textarea { resize: vertical; min-height: 90px; }
+
+    .error-msg {
+      font-size: .8rem;
+      color: var(--error);
+      margin-top: .35rem;
+      min-height: 1.1em;
+      display: flex;
+      align-items: center;
+      gap: .25rem;
+    }
+
+    .error-msg:not(:empty)::before { content: "⚠ "; }
+
+    .books-label { font-size: .85rem; font-weight: 500; margin-bottom: .55rem; display: block; }
+
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: .35rem;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: .45rem .75rem;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+      font-size: .875rem;
+    }
+
+    .checkbox-item:has(input:checked) {
+      border-color: var(--primary);
+      background: #eef2ff;
+    }
+
+    .checkbox-item input { width: 15px; height: 15px; accent-color: var(--primary); cursor: pointer; }
+
+    .btn-submit {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: .72rem 1.25rem;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: inherit;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 1.25rem;
+      transition: background-color .2s, box-shadow .2s, transform .1s;
+    }
+
+    .btn-submit:hover {
+      background: var(--primary-hover);
+      box-shadow: 0 4px 14px rgba(99,102,241,.35);
+    }
+
+    .btn-submit:active { transform: scale(.98); }
+
+    footer { margin-top: 1.5rem; color: var(--text-muted); font-size: .8rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="card-top">
+      <div class="icon">📝</div>
+      <h1>Create your account</h1>
+      <p>Fill in the details below to get started.</p>
+    </div>
+    <div class="divider-line"></div>
+
+    <form id="formm" action="/" method="post" onsubmit="return validate()">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" name="username" id="username" placeholder="@username">
+        <p class="error-msg"></p>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <input type="email" name="email" id="email" placeholder="you@example.com">
+        <p class="error-msg"></p>
+      </div>
+
+      <div class="form-group">
+        <label for="age">Age</label>
+        <input type="number" name="age" id="age" placeholder="Must be 16 or older">
+        <p class="error-msg"></p>
+      </div>
+
+      <div class="form-group">
+        <label for="address">Address</label>
+        <textarea name="address" id="address" placeholder="Enter your address..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <span class="books-label">Preferred Books</span>
+        <div class="checkbox-group">
+          <label class="checkbox-item">
+            <input type="checkbox" name="books" id="physics_book" value="physics">
+            Physics
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="books" id="chemistry_book" value="chemistry">
+            Chemistry
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="books" id="math_book" value="math">
+            Mathematics
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" name="password" id="password" placeholder="Min. 8 characters">
+        <p class="error-msg"></p>
+      </div>
+
+      <button type="submit" class="btn-submit">Create Account →</button>
+    </form>
+  </div>
+
+  <footer>© 2024 Cognifyz Internship · Task 2</footer>
+
+  <script>
+    const password = document.getElementById("password");
+    const uname    = document.getElementById("username");
+    const age      = document.getElementById("age");
+    const email    = document.getElementById("email");
+
+    function setError(input, msg) {
+      input.classList.add("ring");
+      input.nextElementSibling.textContent = msg;
+    }
+
+    function clearError(input) {
+      input.classList.remove("ring");
+      input.nextElementSibling.textContent = "";
+    }
+
+    function validate() {
+      return validateUsername() & validateEmail() & validateAge() & validatePassword();
+    }
+
+    function validateEmail() {
+      if (!email.value.trim()) { setError(email, "Email is required"); return false; }
+      clearError(email); return true;
+    }
+
+    function validateAge() {
+      if (age.value < 16) { setError(age, "Age must be 16 or older"); return false; }
+      clearError(age); return true;
+    }
+
+    function validateUsername() {
+      if (!uname.value.trim()) { setError(uname, "Username is required"); return false; }
+      if (uname.value.length < 3) { setError(uname, "Minimum 3 characters required"); return false; }
+      clearError(uname); return true;
+    }
+
+    function validatePassword() {
+      if (!password.value) { setError(password, "Password is required"); return false; }
+      if (password.value.length < 8) { setError(password, "Minimum 8 characters required"); return false; }
+      clearError(password); return true;
+    }
+  </script>
+</body>
+</html>

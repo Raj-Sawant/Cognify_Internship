@@ -1,0 +1,79 @@
+<%- layout("./layouts/boilerplate.ejs") %>
+
+<div class="form-page">
+  <div class="form-page-card">
+    <div class="form-page-header">
+      <h2>✏️ Edit Listing</h2>
+      <p style="font-size:.78rem;color:#b0b0b0;font-family:monospace;margin-top:.25rem;"><%= curListing._id %></p>
+    </div>
+    <div class="form-divider"></div>
+
+    <form action="/listings/<%= curListing._id %>?_method=PUT" method="post"
+      enctype="multipart/form-data" class="needs-validation" novalidate>
+
+      <div class="form-group">
+        <label for="listing_title" class="form-label">Title</label>
+        <input type="text" name="listing[title]" id="listing_title"
+          class="form-control-wl" placeholder="Catchy title"
+          value="<%= curListing.title %>" required>
+        <div class="valid-feedback">Looks great!</div>
+        <div class="invalid-feedback">Please enter a title.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="description" class="form-label">Description</label>
+        <textarea name="listing[description]" id="description"
+          class="form-control-wl" required><%= curListing.description.trim() %></textarea>
+        <div class="invalid-feedback">Please enter a description.</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Current Image</label>
+        <img src="<%= OriginalImageUrl %>" alt="Current image" class="img-preview">
+      </div>
+
+      <div class="form-group">
+        <label for="image_url" class="form-label">
+          Replace Image <span style="font-size:.78rem;font-weight:400;color:#b0b0b0;">(optional)</span>
+        </label>
+        <input type="file" name="listing[image]" id="image_url"
+          class="form-control" accept="image/*">
+      </div>
+
+      <div class="form-group-row">
+        <div class="form-group">
+          <label for="price" class="form-label">Price per night (₹)</label>
+          <input type="number" name="listing[price]" id="price"
+            class="form-control-wl" placeholder="2500"
+            value="<%= curListing.price %>" required min="1">
+          <div class="invalid-feedback">Enter a valid price.</div>
+        </div>
+        <div class="form-group">
+          <label for="country" class="form-label">Country</label>
+          <input type="text" name="listing[country]" id="country"
+            class="form-control-wl" placeholder="India"
+            value="<%= curListing.country %>" required>
+          <div class="invalid-feedback">Please enter a country.</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="location" class="form-label">Location</label>
+        <input type="text" name="listing[location]" id="location"
+          class="form-control-wl" placeholder="Bhopal, Madhya Pradesh"
+          value="<%= curListing.location %>" required>
+        <div class="invalid-feedback">Please enter a location.</div>
+      </div>
+
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-top:.5rem;">
+        <button type="submit" class="btn-wl-primary" style="width:auto;padding:.7rem 1.75rem;">
+          <i class="fa-solid fa-floppy-disk"></i> Save Changes
+        </button>
+        <a href="/listings/<%= curListing._id %>"
+          style="display:inline-flex;align-items:center;padding:.7rem 1.25rem;border-radius:12px;background:#f7f7f7;color:#222;text-decoration:none;font-weight:700;font-size:.95rem;border:1.5px solid #ddd;transition:background .2s;">
+          Cancel
+        </a>
+      </div>
+    </form>
+  </div>
+</div>

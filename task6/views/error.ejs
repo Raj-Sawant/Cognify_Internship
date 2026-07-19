@@ -1,0 +1,17 @@
+<%- layout("layouts/boilerplate.ejs") %>
+
+<div class="error-page">
+  <div class="error-card">
+    <div class="error-banner">
+      <div class="error-code"><%= err.status || 500 %></div>
+      <h1><%= err.message %></h1>
+    </div>
+    <div class="error-body">
+      <p class="error-stack-label">Stack Trace</p>
+      <pre><%= err.stack %></pre>
+      <a href="/listings" class="error-back">
+        <i class="fa-solid fa-arrow-left" style="font-size:.8rem"></i> Back to listings
+      </a>
+    </div>
+  </div>
+</div>

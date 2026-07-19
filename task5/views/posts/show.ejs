@@ -1,0 +1,36 @@
+<%- layout("/layouts/boilerplate.ejs") %>
+
+<div class="post-show-wrapper">
+  <div class="post-show-card">
+    <div class="post-show-header">
+      <p class="post-show-id">Post ID: <%= post._id %></p>
+      <h1 class="post-show-title"><%= post.title %></h1>
+    </div>
+
+    <div class="post-show-body">
+      <p class="post-show-content"><%= post.content %></p>
+      <div class="post-show-meta">
+        Created by <span><%= post.owner %></span>
+      </div>
+    </div>
+
+    <div class="post-show-actions">
+      <a href="/posts" class="btn-action btn-back">
+        <i class="fa-solid fa-arrow-left" style="font-size:.75rem"></i> Back
+      </a>
+
+      <form action="/posts/<%= post._id %>/edit" method="get" style="margin:0;">
+        <button type="submit" class="btn-action btn-edit">
+          <i class="fa-solid fa-pen" style="font-size:.75rem"></i> Edit
+        </button>
+      </form>
+
+      <form action="/posts/<%= post._id %>?_method=DELETE" method="post" style="margin:0;">
+        <button type="submit" class="btn-action btn-delete"
+          onclick="return confirm('Delete this post? This cannot be undone.')">
+          <i class="fa-solid fa-trash" style="font-size:.75rem"></i> Delete
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

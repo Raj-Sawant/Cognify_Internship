@@ -1,0 +1,83 @@
+<%- layout("./layouts/boilerplate.ejs") %>
+
+<!-- Category filters + tax toggle -->
+<div style="background:#fff;border-bottom:1px solid #ddd;">
+  <div style="display:flex;align-items:center;overflow-x:auto;padding:.85rem 2rem .6rem;gap:1.5rem;max-width:1400px;margin:0 auto;">
+    <div class="filter-item active">
+      <i class="fa-solid fa-fire"></i><p>Trending</p>
+    </div>
+    <div class="filter-item">
+      <i class="fa-solid fa-bed"></i><p>Rooms</p>
+    </div>
+    <div class="filter-item">
+      <i class="fa-solid fa-city"></i><p>Cities</p>
+    </div>
+    <div class="filter-item">
+      <i class="fa-solid fa-snowflake"></i><p>Arctic</p>
+    </div>
+    <div class="filter-item">
+      <i class="fa-brands fa-fort-awesome"></i><p>Castles</p>
+    </div>
+    <div class="filter-item">
+      <i class="fa-solid fa-tents"></i><p>Camping</p>
+    </div>
+    <div class="filter-item">
+      <i class="fa-solid fa-tractor"></i><p>Farms</p>
+    </div>
+    <div class="filter-item">
+      <i class="fa-solid fa-mountain"></i><p>Mountains</p>
+    </div>
+    <div class="filter-item">
+      <i class="fa-solid fa-umbrella-beach"></i><p>Beaches</p>
+    </div>
+    <div class="filter-item">
+      <i class="fa-solid fa-gem"></i><p>Caves</p>
+    </div>
+    <div class="filter-item">
+      <i class="fa-solid fa-water"></i><p>Riverside</p>
+    </div>
+
+    <label class="tax-toggle" style="margin-left:auto;cursor:pointer;">
+      <span>Price after tax</span>
+      <input type="checkbox" id="taxToggle" style="width:40px;height:22px;accent-color:#222;cursor:pointer;">
+    </label>
+  </div>
+</div>
+
+<div class="listings-grid">
+  <% for (let listing of allListing) { %>
+    <a href="/listings/<%= listing._id %>" class="listing-card">
+      <div class="listing-card-img">
+        <img src="<%= listing.image.url %>" alt="<%= listing.title %>">
+      </div>
+      <div class="listing-card-info">
+        <p class="listing-card-title"><%= listing.title %></p>
+        <p class="listing-card-location"><%= listing.location %>, <%= listing.country %></p>
+        <p class="listing-card-price">
+          <strong>&#8377;<%= listing.price.toLocaleString("en-IN") %></strong>
+          <span>/night</span>
+          <span class="tax-info" style="display:none;color:#717171;font-weight:400;">
+            &nbsp;+ 18% GST
+          </span>
+        </p>
+      </div>
+    </a>
+  <% } %>
+</div>
+
+<script>
+  // Category filter highlight
+  document.querySelectorAll('.filter-item').forEach(el => {
+    el.addEventListener('click', () => {
+      document.querySelectorAll('.filter-item').forEach(f => f.classList.remove('active'));
+      el.classList.add('active');
+    });
+  });
+
+  // Tax toggle
+  document.getElementById('taxToggle').addEventListener('change', function () {
+    document.querySelectorAll('.tax-info').forEach(el => {
+      el.style.display = this.checked ? 'inline' : 'none';
+    });
+  });
+</script>

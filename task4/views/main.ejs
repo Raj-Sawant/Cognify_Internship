@@ -1,0 +1,161 @@
+<%- layout('boilerplate') -%>
+<style>
+  .landing-wrapper {
+    width: 100%;
+    max-width: 760px;
+  }
+
+  .hero-card {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 25px -5px rgba(0,0,0,.1), 0 4px 10px -6px rgba(0,0,0,.08);
+    overflow: hidden;
+  }
+
+  .hero-banner {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #0ea5e9 100%);
+    padding: 2.5rem 2.5rem 2rem;
+    color: #fff;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,.2);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,.3);
+    color: #fff;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    padding: .28rem .75rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+  }
+
+  .hero-banner h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: .6rem;
+  }
+
+  .hero-banner p {
+    font-size: .95rem;
+    opacity: .88;
+    max-width: 480px;
+  }
+
+  .hero-body { padding: 2rem 2.5rem; }
+
+  .objective-title {
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #6366f1;
+    margin-bottom: 1rem;
+  }
+
+  .objective-list { list-style: none; display: flex; flex-direction: column; gap: .75rem; }
+
+  .objective-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+    font-size: .925rem;
+    color: #1e293b;
+  }
+
+  .objective-list li .check {
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: #eef2ff;
+    color: #6366f1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .7rem;
+    font-weight: 700;
+    margin-top: .05rem;
+  }
+
+  .cta-row {
+    margin-top: 2rem;
+    display: flex;
+    gap: .75rem;
+    flex-wrap: wrap;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .6rem 1.25rem;
+    border-radius: 8px;
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .2s, box-shadow .2s, transform .1s;
+  }
+
+  .cta-btn:active { transform: scale(.97); }
+
+  .cta-primary {
+    background: #6366f1;
+    color: #fff;
+  }
+
+  .cta-primary:hover {
+    background: #4f46e5;
+    box-shadow: 0 4px 14px rgba(99,102,241,.35);
+    color: #fff;
+  }
+
+  .cta-secondary {
+    background: #f1f5f9;
+    color: #1e293b;
+    border: 1.5px solid #e2e8f0;
+  }
+
+  .cta-secondary:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+  }
+</style>
+
+<div class="landing-wrapper">
+  <div class="hero-card">
+    <div class="hero-banner">
+      <div class="hero-badge">Task 4 · Cognifyz Internship</div>
+      <h1>Auth &amp; Dynamic DOM Updates</h1>
+      <p>Extend form validation and implement client-side routing for a smoother user experience.</p>
+    </div>
+
+    <div class="hero-body">
+      <p class="objective-title">Objectives</p>
+      <ul class="objective-list">
+        <li>
+          <span class="check">✓</span>
+          <span>Enhance form validation with complex rules such as password strength requirements.</span>
+        </li>
+        <li>
+          <span class="check">✓</span>
+          <span>Dynamically update the DOM based on user interactions using JavaScript.</span>
+        </li>
+        <li>
+          <span class="check">✓</span>
+          <span>Implement client-side routing for a smoother, more responsive user experience.</span>
+        </li>
+      </ul>
+
+      <div class="cta-row">
+        <a href="/login" class="cta-btn cta-primary">🔐 Login</a>
+        <a href="/sign-up" class="cta-btn cta-primary">📝 Sign Up</a>
+        <a href="/create" class="cta-btn cta-secondary">✏️ Create Post</a>
+      </div>
+    </div>
+  </div>
+</div>
