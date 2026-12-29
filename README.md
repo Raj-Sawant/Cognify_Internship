@@ -1,24 +1,31 @@
 <div align="center">
 
-  <!-- Animated Typing Banner -->
-  <a href="https://git.io">
-    <img src="https://demolab.com" alt="Typing SVG" />
-  </a>
+  <h1>⚡ Cognifyz Technologies</h1>
+  <h3>Full-Stack Web Development Internship</h3>
 
   <p>
-    <strong>Where Data Meets Intelligence</strong> — A progressive full-stack web development repository showcasing 8 hands-on tasks spanning SSR, responsive UI, REST APIs, authentication, and server optimization.
+    <sub><strong>"Where Data Meets Intelligence"</strong></sub>
   </p>
 
-  <!-- Tech & Status Badges -->
   <p>
-    <img src="https://shields.io" alt="Status" />
-    <img src="https://shields.io" alt="Tasks" />
-    <img src="https://shields.io" alt="Node.js" />
-    <img src="https://shields.io" alt="Express.js" />
-    <img src="https://shields.io" alt="EJS" />
+    <kbd>Status: Completed ✅</kbd> &nbsp;
+    <kbd>Tasks: 8 / 8</kbd> &nbsp;
+    <kbd>Levels: Beginner → Expert</kbd>
   </p>
+
+  <p>
+    <code>Node.js</code> • <code>Express.js</code> • <code>EJS</code> • <code>REST API</code> • <code>MongoDB / MySQL</code> • <code>Redis</code>
+  </p>
+
+  <br />
+
+  <blockquote>
+    A progressive full-stack web development repository showcasing 8 hands-on tasks spanning server-side rendering, responsive UI, REST APIs, authentication, and server optimization.
+  </blockquote>
 
 </div>
+
+<br />
 ---
 
 ## 🚀 Tech Stack
